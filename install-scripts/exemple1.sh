@@ -39,10 +39,10 @@ fi
 
 echo "Installing $PACKAGE_NAME..."
 
-"$MAMBA_BIN" create -y \\
-    -c conda-forge \\
-    -c bioconda \\
-    -n "$PACKAGE_NAME" \\
+"$MAMBA_BIN" create -y \
+    -c conda-forge \
+    -c bioconda \
+    -n "$PACKAGE_NAME" \
     "$PACKAGE_NAME"
 
 # Check installation
