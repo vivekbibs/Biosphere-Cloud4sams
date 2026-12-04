@@ -9,23 +9,23 @@ fi
 
 # Add MOTD
 MOTD_FNAME=/etc/update-motd.d/99-cloud4sams-launch-VM
-cat << 'MOTD' > "$MOTD_FNAME"
+cat << MOTD > "$MOTD_FNAME"
 #!/bin/bash
-echo Welcome to Biosphere $PACKAGE_NAME VM!
+echo "Welcome to Biosphere $PACKAGE_NAME VM!"
 echo
 MOTD
 
 chmod +x "$MOTD_FNAME"
 
-CONDA_ROOT_PREFIX=\${CONDA_ROOT_PREFIX:-/var/lib/miniforge}
+CONDA_ROOT_PREFIX="${CONDA_ROOT_PREFIX:-/var/lib/miniforge}"
 
 # Detect package manager
-if command -v micromamba >/dev/null 2>&1; then
+if command -v mamba >/dev/null 2>&1; then
+    MAMBA_BIN=$(command -v mamba)
+
+elif command -v micromamba >/dev/null 2>&1; then
     MAMBA_BIN=$(command -v micromamba)
     export MAMBA_ROOT_PREFIX="$CONDA_ROOT_PREFIX"
-
-elif command -v mamba >/dev/null 2>&1; then
-    MAMBA_BIN=$(command -v mamba)
 
 elif command -v conda >/dev/null 2>&1; then
     MAMBA_BIN=$(command -v conda)
